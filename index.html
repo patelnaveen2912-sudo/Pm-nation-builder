@@ -129,8 +129,9 @@ const countryIssues={
 'Greece':'island healthcare|wildfires|tourism housing|public debt|farm drought|ferries|youth jobs|heritage|schools|renewable storage|rural transport|coastal floods'
 };
 function questionsForLeader(country,leader,office){
- const topics=(countryIssues[country]||countryIssues['India']).split('|');
+ let topics=(countryIssues[country]||countryIssues['India']).split('|');
  const role=office==='President'?'President':'Prime Minister';
+ if(office==='President'){const lenses=['constitutional oversight of','national unity and public trust around','international cooperation on','emergency coordination for','rights and equal access related to','long-term national direction for','diplomatic engagement on','constitutional institutions handling','national resilience around','public accountability for','regional cooperation on','future generations and'];topics=topics.map((t,i)=>lenses[i]+' '+t);}
  const actions=['targeted public investment','time-limited support with checks','a transparent public-private partnership','a phased reform with local feedback'];
  return topics.map((topic,i)=>[(i+1)+'. '+topic.toUpperCase(),role+' '+leader+' ke saamne '+country+' ka challenge hai: '+topic+'. Budget, public trust aur long-term impact dekhkar policy chuniye.',actions.map((a,j)=>a+' — '+topic)]);
 }
